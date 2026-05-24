@@ -1,0 +1,2 @@
+/* TailwindCSS via CDN fallback - gunakan CDN di main.ejs untuk development */
+/* Untuk production: jalankan: npx tailwindcss -i ./src/input.css -o ./public/css/tailwind.css */

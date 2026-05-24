@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> – RBAC System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Development: gunakan CDN. Production: ganti dengan /css/tailwind.css -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .sidebar-link { transition: all .15s; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,.1); border-left: 3px solid #3b82f6; }
+    .badge-admin   { background:#fee2e2; color:#991b1b; }
+    .badge-editor  { background:#fef3c7; color:#92400e; }
+    .badge-viewer  { background:#d1fae5; color:#065f46; }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+<div class="flex min-h-screen">
+
+  <%- include('sidebar') %>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <%- include('header') %>
+
+    <main class="flex-1 overflow-y-auto p-6">
+      <%- body %>
+    </main>
+
+    <%- include('footer') %>
+
+  </div>
+</div>
+
+</body>
+</html>

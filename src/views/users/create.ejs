@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %> – RBAC System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Inter', sans-serif; } .sidebar-link:hover { background: rgba(255,255,255,.1); border-left: 3px solid #3b82f6; }</style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+<div class="flex min-h-screen">
+  <%- include('../layouts/sidebar') %>
+  <div class="flex-1 flex flex-col">
+    <%- include('../layouts/header') %>
+    <main class="flex-1 p-6">
+      <div class="max-w-lg">
+        <div class="flex items-center gap-3 mb-6">
+          <a href="/users" class="text-slate-400 hover:text-slate-600">← Kembali</a>
+          <h2 class="text-xl font-bold text-slate-800">Tambah User Baru</h2>
+        </div>
+
+        <% if (error) { %>
+        <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">❌ <%= error %></div>
+        <% } %>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+          <form method="POST" action="/users" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Username <span class="text-red-500">*</span></label>
+              <input type="text" name="username" required placeholder="contoh: john_doe"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Email <span class="text-red-500">*</span></label>
+              <input type="email" name="email" required placeholder="john@example.com"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Password <span class="text-red-500">*</span></label>
+              <input type="password" name="password" required placeholder="Min. 6 karakter"
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Role <span class="text-red-500">*</span></label>
+              <select name="role_id" required
+                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                <option value="">-- Pilih Role --</option>
+                <% roles.forEach(function(r) { %>
+                <option value="<%= r.id %>"><%= r.name %> – <%= r.description || '' %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit"
+                class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors">
+                Simpan User
+              </button>
+              <a href="/users"
+                class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg transition-colors">
+                Batal
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <%- include('../layouts/footer') %>
+  </div>
+</div>
+</body>
+</html>
